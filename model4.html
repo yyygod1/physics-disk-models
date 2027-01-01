@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="model-version" content="disk-two-blocks-2027-01-01">
+<title>水平圆盘·双木块·绳张力模型</title>
+<style>
+:root{--ink:#173b63;--muted:#5b7692;--line:rgba(11,79,161,.15);--blue:#0b4fa1;--blue2:#2f8fcb;--orange:#d9822b;--green:#1f7a4a;--red:#c4472f;--purple:#7c3aed;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#edf3fa;color:var(--ink)}button,input{cursor:pointer}
+.wrap{max-width:1680px;margin:0 auto;padding:16px 18px 34px}
+.app{background:#fff;border:.5px solid rgba(11,79,161,.14);border-radius:20px;overflow:hidden;box-shadow:0 20px 55px rgba(13,47,92,.11)}
+.hero{position:relative;padding:26px 30px 24px;background:linear-gradient(130deg,#062f70 0%,#0b4fa1 52%,#0b6a8f 100%);color:#fff;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-90px;top:-120px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.07)}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:rgba(255,255,255,.78);font-weight:700}
+.hero h1{margin:8px 0 8px;font-size:31px;line-height:1.2;letter-spacing:.07em}
+.hero p{margin:0;max-width:1000px;font-size:14px;line-height:1.8;color:rgba(255,255,255,.9)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{border:1px solid rgba(255,255,255,.32);background:rgba(255,255,255,.11);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:#fff}
+.keybar{display:flex;gap:9px;flex-wrap:wrap;margin-top:16px}
+.key{border-radius:9px;background:rgba(255,255,255,.96);color:#0b4fa1;padding:7px 11px;font-size:12px;font-weight:700;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.key b{color:#17633e}
+.main{padding:18px}
+.section{margin-bottom:18px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 2px 10px}
+.sec-head h2{margin:0;font-size:20px;color:#123f7a}
+.sec-head .sub{font-size:12px;color:var(--muted);line-height:1.6;text-align:right}
+.layout{display:grid;grid-template-columns:minmax(0,1.58fr) minmax(0,.42fr);gap:12px;align-items:start}
+.scene-row{display:grid;grid-template-columns:372px minmax(0,1fr);gap:12px}
+.qbox{background:#f7fbff;border:1px solid rgba(11,79,161,.13);border-radius:12px;padding:12px 13px;font-size:13px;line-height:1.85;color:#33506e}
+.qtag{display:inline-block;font-size:11.5px;font-weight:700;color:#fff;background:#0b4fa1;border-radius:5px;padding:2px 8px;margin-bottom:8px}
+.qtext{margin:0;text-align:justify}.qtext em{font-style:italic;font-family:"Cambria Math","Times New Roman",serif;font-size:14.5px;color:#0b4fa1;font-weight:600}
+.qhint{margin-top:8px;padding:7px 9px;border-left:3px solid #8ab6e0;background:#eef6ff;border-radius:6px;font-size:11.5px;line-height:1.65;color:#41627f}
+.datachip{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:8px}
+.dc{font-size:10.5px;line-height:1.4;border:1px solid rgba(11,79,161,.12);border-radius:6px;padding:4px 6px;background:#fff;color:#3d5a78}.dc b{color:#0b4fa1}
+.answerline{margin-top:8px;padding:7px 9px;border-radius:7px;background:#eefaf3;border:1px solid #b9e3c9;font-size:11.5px;line-height:1.7;color:#17633e}.answerline b{color:#0f5a36}
+.stage{border:.5px solid rgba(0,0,0,.08);border-radius:12px;overflow:hidden;background:linear-gradient(180deg,#fbfdff 0%,#f2f7fd 100%);height:520px}
+.svg{width:100%;height:100%;display:block}
+.panel,.side{background:#fff;border:.5px solid var(--line);border-radius:12px;box-shadow:0 8px 22px rgba(11,79,161,.06)}.panel{padding:12px}
+.panelTitle{text-align:center;margin-bottom:8px}.panelTitle .t{font-size:18px;font-weight:600;color:#123f7a}.panelTitle .sub{font-size:12px;color:var(--muted);margin-top:4px}
+.chart-stage{height:360px;border:.5px solid rgba(0,0,0,.08);border-radius:12px;overflow:hidden;background:#fff}
+.legend{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:8px;font-size:12px;color:#5b7692}.lg{display:inline-flex;align-items:center;gap:6px}.dot{width:11px;height:11px;border-radius:3px;display:inline-block}.seg{width:22px;height:0;border-top:3px solid;border-radius:99px;display:inline-block}
+.control-row{display:flex;align-items:center;gap:10px;margin-top:10px;width:100%;flex-wrap:wrap}
+.btn.action-btn{height:36px;border:0;border-radius:6px;font-size:14px;font-weight:700;padding:0 22px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;color:#fff;letter-spacing:1px}
+.btn.play-btn{background:#1eb573}.btn.reset-btn{background:#ed4a4a}.ctrl-note{font-size:11.5px;color:#7b8fa5}
+.side{padding:14px}.sideTitle{text-align:center;font-size:18px;font-weight:600;color:#0b438e;padding:0 0 10px;border-bottom:2px solid rgba(11,79,161,.18);margin-bottom:12px}
+.card{border:.5px solid var(--line);border-radius:12px;background:#fff;padding:10px 11px;margin-bottom:10px}.card:last-child{margin-bottom:0}.cardTitle{font-size:13px;font-weight:700;color:#173b63;margin-bottom:9px;display:flex;align-items:center;gap:6px}.cardTitle::before{content:"";width:4px;height:13px;border-radius:2px;background:linear-gradient(#2f8fcb,#0b4fa1)}
+.ctrl{margin-bottom:8px}.ctrl-head{display:flex;justify-content:space-between;font-size:12px;color:#264c70;margin-bottom:4px}.ctrl-head b{font-size:13px;color:#0b438e;font-variant-numeric:tabular-nums}
+input[type=range].slider{-webkit-appearance:none;appearance:none;width:100%;height:6px;border-radius:4px;background:#e3ecf7;outline:none}input[type=range].slider::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid #1769c2;box-shadow:0 1px 4px rgba(0,0,0,.2)}
+.presets{display:grid;grid-template-columns:1fr;gap:5px;margin-top:7px}.pbtn{text-align:left;font-size:11.5px;line-height:1.35;padding:6px 9px;border-radius:8px;border:1px solid rgba(11,79,161,.18);background:#f7fbff;color:#2b4a6b;font-weight:600}.pbtn.on{background:#e8f2ff;border-color:#4a90d9;color:#0b4fa1;box-shadow:0 0 0 2px rgba(47,143,203,.15)}
+.kv{display:flex;justify-content:space-between;font-size:12px;color:#3d5a78;padding:3.5px 0;border-bottom:1px dashed rgba(11,79,161,.10);gap:8px}.kv:last-child{border-bottom:0}.kv span{white-space:nowrap}.kv b{color:#123f7a;font-variant-numeric:tabular-nums;text-align:right}
+.qa{border:1px solid rgba(11,79,161,.14);border-radius:10px;padding:7px 9px;margin-bottom:6px;background:#fbfdff;font-size:11.5px;line-height:1.65;color:#3d5a78}.qa .h{font-weight:700;color:#12407c;font-size:12px;margin-bottom:2px}.qa .val{color:#0b4fa1;font-weight:700}
+.options{display:grid;gap:4px;margin-top:7px}.opt{font-size:11px;line-height:1.45;padding:5px 7px;border:1px solid rgba(11,79,161,.14);border-radius:7px;background:#fbfdff;color:#33506e}.opt.on{background:#e8f5ee;border-color:#79c39b;color:#17633e;font-weight:700}.opt.wrong{background:#fff4ef;border-color:#e6b7a8;color:#b2462e;font-weight:700}
+.mini-note{margin-top:8px;padding:7px 9px;border-radius:8px;background:#f5faff;border:1px dashed rgba(11,79,161,.16);font-size:11px;line-height:1.6;color:#5a7390}.mini-note b{color:#0b4fa1}
+.state-chip{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;border-radius:999px;padding:4px 10px;margin-bottom:7px;background:#eef6ff;color:#0b4fa1}.state-chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}.state-chip.warn{background:#fff4ef;color:#c4472f}.state-chip.ok{background:#eefaf3;color:#1f7a4a}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.step{border:1px solid rgba(11,79,161,.14);border-radius:11px;padding:12px 11px 10px;background:linear-gradient(180deg,#fbfdff,#f4f9ff);position:relative}.step .no{position:absolute;top:-9px;left:10px;background:#0b4fa1;color:#fff;font-size:11px;font-weight:700;border-radius:6px;padding:2px 7px}.step h4{margin:6px 0 6px;font-size:13px;color:#12407c}.step p{margin:0;font-size:11.5px;line-height:1.65;color:#3d5a78}.step .eq{display:block;margin-top:4px;font-family:"Cambria Math","Times New Roman",serif;font-size:12.5px;color:#123f7a}.step.final{background:linear-gradient(180deg,#f0fbf5,#e8f8ef);border-color:#b9e3c9}.step.final .no{background:#2e9e63}
+.hint{font-size:11px;line-height:1.55;color:#7b8fa5;margin-top:5px}.note{font-size:11.5px;line-height:1.62;color:#61778b}.note b{color:#3c5f80}
+.footer{border-top:1px solid #e8f0f8;margin-top:18px;padding-top:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:11px;color:#7b8fa5}.footer b{color:#123f7a}
+@media(max-width:1400px){.layout{grid-template-columns:1fr}.scene-row{grid-template-columns:1fr}.qbox{max-width:820px;margin:0 auto;width:100%}.side{max-width:820px;justify-self:center;width:100%}.steps{grid-template-columns:1fr 1fr}.stage{height:500px;max-width:820px;margin:0 auto;width:100%}.control-row{justify-content:center}}
+@media(max-width:680px){.wrap{padding:8px}.hero{padding:20px 16px}.hero h1{font-size:23px}.steps{grid-template-columns:1fr}.chart-stage{height:330px}.sec-head{display:block}.sec-head .sub{text-align:left;margin-top:3px}.datachip{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="app">
+<header class="hero">
+ <div class="eyebrow">ROTATING DISK · TWO BLOCKS · ROPE</div>
+ <h1>水平圆盘 · 双木块 · 绳</h1>
+ <p>两个相同木块 a、b 用轻绳连接，随圆盘一起转动。开始绳无张力，各自靠摩擦力提供向心力；b 先达到最大静摩擦后，绳开始分担向心力。</p>
+ <div class="chips"><span class="chip">a 半径 l</span><span class="chip">b 半径 3l</span><span class="chip">绳长 2l</span><span class="chip">f₂ = 3f₁</span></div>
+ <div class="keybar"><span class="key">错误选项 <b>C</b></span><span class="key">ω₂ = <b>√(3/2) ω₁</b> ≠ (3/2)ω₁</span><span class="key">D：T=<b>f₂/2</b></span></div>
+</header>
+<main class="main">
+ <div class="layout">
+  <div>
+   <section class="section">
+    <div class="sec-head"><h2>模型示意图</h2><div class="sub">俯视圆盘；拖动角速度或播放，观察绳张力何时出现。</div></div>
+    <div class="panel">
+     <div class="scene-row">
+      <div class="qbox">
+       <span class="qtag">题目 4</span>
+       <p class="qtext">如图甲所示，两个完全一样的小木块 a 和 b（可视为质点）用轻绳连接置于水平圆盘上，a 与转轴 OO′ 的距离为 l。圆盘从静止开始绕转轴极缓慢地加速转动，木块和圆盘保持相对静止。ω 表示圆盘转动的角速度，a、b 与圆盘保持相对静止的过程中所受摩擦力与 ω² 满足如图乙所示关系，图中 f₂=3f₁。下列判断错误的是（　　）</p>
+       <div class="options">
+        <div class="opt">A. 图线（1）对应物体 b</div>
+        <div class="opt">B. 绳长为 2l</div>
+        <div class="opt wrong">C. ω₂ = (3/2)ω₁　（选出的错误判断）</div>
+        <div class="opt">D. ω=ω₂ 时绳上张力大小为 f₂/2</div>
+       </div>
+       <div class="qhint">取 m=1kg、l=1m、μ=0.3、g=10m/s² 作动画：f₂=μmg=3N，f₁=1N；ω₁=1rad/s，ω₂=√1.5≈1.225rad/s。图形为图线（1）b、（2）a。</div>
+       <div class="answerline"><b>答案：C（错误判断）</b></div>
+      </div>
+      <div class="stage"><svg id="scene" class="svg" role="img" aria-label="水平圆盘上的两个木块a、b用轻绳连接，随圆盘转动"></svg></div>
+     </div>
+     <div class="legend"><span class="lg"><span class="dot" style="background:#9fc6e4;border:1px solid #2f6f9f"></span>木块 a（r=l）</span><span class="lg"><span class="dot" style="background:#f3a04c;border:1px solid #b9762f"></span>木块 b（r=3l）</span><span class="lg"><span class="seg" style="border-color:#2f8fcb"></span>摩擦力</span><span class="lg"><span class="seg" style="border-color:#7c3aed"></span>绳张力 T</span></div>
+     <div class="control-row"><button id="play" class="btn action-btn play-btn">播放</button><button id="reset" class="btn action-btn reset-btn">重置</button><span class="ctrl-note">从 0 缓慢增大到 ω₂；绳在 ω₁ 后开始有张力。</span></div>
+    </div>
+   </section>
+   <section class="section">
+    <div class="panel">
+     <div class="panelTitle"><div class="t">摩擦力 f 与 ω² 的关系</div><div class="sub">线（1）b：先增大后平台；线（2）a：ω₁ 后斜率变大</div></div>
+     <div class="chart-stage"><svg id="chart" class="svg" role="img" aria-label="两木块摩擦力随角速度平方变化"></svg></div>
+     <div class="note" style="margin-top:8px"><b>转折：</b>ω₁ 前绳无张力，f_a=mω²l、f_b=3mω²l；ω₁ 后 b 的摩擦力保持 f₂，T=3mω²l−f₂，a 的摩擦力变为 4mω²l−f₂。ω₂ 时 a 也达到 f₂，T=f₂/2，ω₂=√(3/2)ω₁。</div>
+    </div>
+   </section>
+  </div>
+  <div class="side">
+   <div class="sideTitle">控制面板</div>
+   <div class="card"><div class="cardTitle">角速度 ω</div><div class="ctrl"><div class="ctrl-head"><span>ω / (rad/s)</span><b id="wOut">0.000</b></div><input id="wRange" class="slider" type="range" min="0" max="1.225" step="0.005" value="0"></div>
+    <div class="presets"><button class="pbtn on" data-w="0">① ω=0：静止</button><button class="pbtn" data-w="1">② ω₁=1：b 刚到最大摩擦</button><button class="pbtn" data-w="1.2247">③ ω₂：a 也到最大摩擦</button></div>
+    <div class="hint">ω₂/ω₁=√(3/2)，不是 3/2。</div>
+   </div>
+   <div class="card"><div class="cardTitle">实时状态</div><div class="state-chip" id="phaseChip">绳无张力</div>
+    <div class="kv"><span>ω²</span><b id="kw2">0.000</b></div><div class="kv"><span>a 的摩擦力 f<sub>a</sub></span><b id="kfa">0.00 N</b></div><div class="kv"><span>b 的摩擦力 f<sub>b</sub></span><b id="kfb">0.00 N</b></div><div class="kv"><span>绳张力 T</span><b id="kT">0.00 N</b></div><div class="kv"><span>绳长</span><b>2l</b></div>
+   </div>
+   <div class="card"><div class="cardTitle">答案</div><div class="qa"><div class="h">错误选项</div><div><span class="val">C</span>：ω₂ 应为 √(3/2)ω₁</div></div><div class="qa"><div class="h">D 正确</div><div>ω=ω₂ 时 T=f₂/2=1.5N</div></div><div class="mini-note"><b>图线：</b>（1）斜率大，对应 r=3l 的 b；（2）对应 a。b 先达到最大摩擦，随后绳出现张力。</div></div>
+  </div>
+ </div>
+ <section class="section"><div class="sec-head"><h2>建模与推导</h2></div><div class="panel"><div class="steps">
+  <div class="step"><div class="no">第 1 步</div><h4>绳无张力阶段</h4><p>两木块都由摩擦力提供向心力：</p><span class="eq">f_a=mω²l，f_b=3mω²l</span><p>b 先达到最大值 f₂=μmg。</p><span class="eq">f₂=3f₁ ⇒ r_b=3r_a=3l</span></div>
+  <div class="step"><div class="no">第 2 步</div><h4>ω₁：b 到最大摩擦</h4><p>f₂=mω₁²·3l，且 f₁=mω₁²l=f₂/3。</p><span class="eq">ω₁²=μg/(3l)</span><p>绳长 L_绳=3l−l=2l。</p></div>
+  <div class="step"><div class="no">第 3 步</div><h4>ω₂：a 也到最大摩擦</h4><p>设绳张力 T：</p><span class="eq">f₂+T=3mω₂²l</span><span class="eq">f₂−T=mω₂²l</span><span class="eq">T=f₂/2，ω₂²=μg/(2l)</span></div>
+  <div class="step final"><div class="no">第 4 步</div><h4>选项判断</h4><p>A、B 正确；D 正确；</p><span class="eq">ω₂/ω₁=√(3/2) ≠ 3/2</span><p>所以错误的是 <b>C</b>。</p></div>
+ </div></div></section>
+ <div class="footer"><span><b>关键：</b>b 先到最大摩擦，之后绳张力才开始出现；ω₂ 由两物体同时达到最大摩擦决定。</span><span>答案 C · T=f₂/2</span></div>
+</main></div></div>
+
+<script>
+(function(){
+'use strict';
+var MU=0.3,G=10,M=1,L=1,F2=MU*M*G,F1=F2/3,OM1=1,OM2=Math.sqrt(1.5),TWO=2;
+var st={w:0,angle:0,playing:false,lastTs:0};
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function fmt(x,d){d=d==null?2:d;if(Math.abs(x)<0.5*Math.pow(10,-d))x=0;return x.toFixed(d);}
+function txt(x,y,s,size,color,anchor,weight,halo){
+ var args=[size,color,anchor,weight,halo],sz=11,col='#173b63',anc='start',wt=600,ha=false,sS=false,cS=false,aS=false,wS=false;
+ for(var i=0;i<args.length;i++){var v=args[i];if(v===undefined||v===null)continue;if(typeof v==='boolean'){ha=v;continue;}var sv=String(v);if(sv.charAt(0)==='#'){if(!cS){col=sv;cS=true;}continue;}if(sv==='start'||sv==='middle'||sv==='end'){if(!aS){anc=sv;aS=true;}continue;}var n=Number(v);if(!isNaN(n)){if(n<40&&!sS){sz=n;sS=true;}else if(n>=100&&!wS){wt=n;wS=true;}}}
+ return '<text x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" text-anchor="'+anc+'" font-size="'+sz+'" font-weight="'+wt+'" fill="'+col+'"'+(ha?' stroke="#fff" stroke-width="3" paint-order="stroke" stroke-linejoin="round"':'')+'>'+s+'</text>';
+}
+function ln(x1,y1,x2,y2,color,w,dash){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+color+'" stroke-width="'+(w||1.5)+'"'+(dash?' stroke-dasharray="'+dash+'"':'')+'/>';}
+function arrow(x1,y1,x2,y2,color,w,id){return '<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="'+color+'" stroke-width="'+(w||2.2)+'" stroke-linecap="round" marker-end="url(#'+id+')"/>';}
+function fit(svg,w,h){var W=Math.round(svg.clientWidth||w),H=Math.round(svg.clientHeight||h);if(W<80)W=w;if(H<80)H=h;svg.setAttribute('viewBox','0 0 '+W+' '+H);return{W:W,H:H};}
+function calc(w){w=clamp(w,0,OM2);var w2=w*w,T=0,fa,fb;
+ if(w2<=1){T=0;fa=w2*M*L;fb=3*w2*M*L;}
+ else{T=3*M*L*w2-F2;fb=F2;fa=4*M*L*w2-F2;}
+ return {w:w,w2:w2,T:T,fa:fa,fb:fb,phase:T<=1e-9?'绳无张力，各自靠摩擦':'b 已达最大摩擦，绳出现张力'};
+}
+function drawScene(){
+ var svg=document.getElementById('scene'),sz=fit(svg,760,520),W=sz.W,H=sz.H,p=calc(st.w);
+ var cx=W*0.56,cy=H*0.54,R=Math.min(W*0.42,H*0.42),u=R/3.35; // 1l=u
+ var o='<defs><radialGradient id="diskG" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#f7fbff"/><stop offset="1" stop-color="#dcebf8"/></radialGradient><marker id="arrB" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 .7L9.4 5L1 9.3Z" fill="#2f8fcb"/></marker><marker id="arrT" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M1 .7L9.4 5L1 9.3Z" fill="#7c3aed"/></marker><marker id="arrR" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M1 .7L9.4 5L1 9.3Z" fill="#8fa2b8"/></marker></defs>';
+ o+='<rect width="'+W+'" height="'+H+'" fill="#fbfdff"/>';
+ o+='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="url(#diskG)" stroke="#9db4ca" stroke-width="2"/>';
+ for(var k=0;k<12;k++){var aa=k*Math.PI/6;o+=ln(cx,cy,cx+R*Math.cos(aa),cy+R*Math.sin(aa),'#e3edf7',1);}
+ o+='<circle cx="'+cx+'" cy="'+cy+'" r="8" fill="#6f8fae"/><circle cx="'+cx+'" cy="'+cy+'" r="3" fill="#fff"/>';
+ var ang=st.angle;
+ var ax=cx+u*Math.cos(ang),ay=cy+u*Math.sin(ang),bx=cx+3*u*Math.cos(ang),by=cy+3*u*Math.sin(ang);
+ o+=ln(cx,cy,cx+3.2*u*Math.cos(ang),cy+3.2*u*Math.sin(ang),'#b8cadc',1.2,'5 4');
+ // rope
+ o+=ln(ax,ay,bx,by,'#52657a',2.4);
+ // blocks: draw b first, a on top near radius l? a/b on same radial; a at l, b at3l
+ o+='<rect x="'+(bx-15)+'" y="'+(by-15)+'" width="30" height="30" rx="4" fill="#f3a04c" stroke="#b9762f" stroke-width="1.8"/>'+txt(bx,by+4,'b','#5a3a12','middle',12,800);
+ o+='<rect x="'+(ax-14)+'" y="'+(ay-14)+'" width="28" height="28" rx="4" fill="#9fc6e4" stroke="#2f6f9f" stroke-width="1.8"/>'+txt(ax,ay+4,'a','#173b63','middle',12,800);
+ // radial labels
+ o+=txt(cx+u*0.5*Math.cos(ang),cy+u*0.5*Math.sin(ang)-8,'l','#5b7692','middle',10.5,700,true);
+ o+=txt(cx+2*u*Math.cos(ang),cy+2*u*Math.sin(ang)-8,'2l','#5b7692','middle',10.5,700,true);
+ o+=txt(cx,cy-14,'O','#52657a','middle',12,800,true);
+ // friction arrows inward (both) proportional; colors
+ var sx=-Math.cos(ang),sy=-Math.sin(ang);
+ var la=Math.min(70,18+p.fa*15),lb=Math.min(78,18+p.fb*15);
+ o+=arrow(ax,ay,ax+sx*la,ay+sy*la,'#2f8fcb',2.6,'arrB');
+ o+=arrow(bx,by,bx+sx*lb,by+sy*lb,'#2f8fcb',2.6,'arrB');
+ o+=txt(ax+sx*la-4,ay+sy*la-4,'fa','#236fa8','end',10,700,true);
+ o+=txt(bx+sx*lb-4,by+sy*lb-4,'fb','#236fa8','end',10,700,true);
+ // tension arrows if T: on a outward, on b inward
+ if(p.T>0.02){
+  var tlen=Math.min(55,p.T*25);
+  // 绳对 a 向外（指向 b），对 b 向内（指向 a）
+  o+=arrow(ax,ay,ax+Math.cos(ang)*tlen,ay+Math.sin(ang)*tlen,'#7c3aed',2.4,'arrT');
+  o+=arrow(bx,by,bx-Math.cos(ang)*tlen,by-Math.sin(ang)*tlen,'#7c3aed',2.4,'arrT');
+  o+=txt(ax+Math.cos(ang)*tlen+4,ay+Math.sin(ang)*tlen-4,'T','#6d28d9','start',10,700,true);
+  o+=txt(bx-Math.cos(ang)*tlen-5,by-Math.sin(ang)*tlen+12,'T','#6d28d9','end',10,700,true);
+ }
+ // rotation arc
+ o+='<path d="M '+(cx+R*0.78)+' '+(cy-R*0.55)+' A '+(R*0.95)+' '+(R*0.95)+' 0 0 1 '+(cx+R*0.9)+' '+(cy-R*0.2)+'" fill="none" stroke="#8fa2b8" stroke-width="1.5" stroke-dasharray="4 4"/>';
+ o+=txt(cx+R*0.95,cy-R*0.35,'ω','#5b7692','start',12,800,true);
+ // status
+ o+=txt(16,28,'ω = '+fmt(st.w,3)+' rad/s　ω² = '+fmt(p.w2,3),'#0b4fa1','start',10.5,700);
+ o+=txt(W-16,28,p.phase,'#c4472f','end',10.5,700);
+ o+=txt(16,H-20,'f₂ = 3f₁；线(1) 对应 b，线(2) 对应 a；绳长 2l','#5b7692','start',10,600);
+ svg.innerHTML=o;
+}
+function drawChart(){
+ var svg=document.getElementById('chart'),sz=fit(svg,980,360),W=sz.W,H=sz.H;
+ var x0=64,x1=W-42,y0=26,y1=H-44,XMAX=1.6,YMAX=3.3;
+ function X(x){return x0+x/XMAX*(x1-x0);}function Y(y){return y1-y/YMAX*(y1-y0);}
+ var o='<defs><marker id="ax" viewBox="0 0 10 10" refX="8.6" refY="5" markerWidth="4.4" markerHeight="4.4" orient="auto-start-reverse"><path d="M1 .7L9.4 5L1 9.3Z" fill="#7b8da3"/></marker></defs><rect width="'+W+'" height="'+H+'" fill="#fff"/>';
+ for(var i=0;i<=6;i++)o+=ln(x0,Y(3.3*i/6),x1,Y(3.3*i/6),'#f0f6fc',1);
+ for(var j=0;j<=8;j++)o+=ln(X(j*0.2),y0,X(j*0.2),y1,'#f5f9fd',1);
+ o+=ln(x0,y0,x0,y1,'rgba(0,0,0,.35)',1)+ln(x0,y1,x1,y1,'rgba(0,0,0,.35)',1);
+ o+='<path d="M'+x0+' '+y0+'L'+x0+' '+(y0-12)+'" stroke="#7b8da3" stroke-width="1" marker-end="url(#ax)"/><path d="M'+x1+' '+y1+'L'+(x1+12)+' '+y1+'" stroke="#7b8da3" stroke-width="1" marker-end="url(#ax)"/>';
+ o+=txt(x0-8,y0-7,'f/N','#5b7692','end',10,700)+txt(x1+5,y1+4,'ω²','#5b7692','start',10,700);
+ for(var t=0;t<=1.6;t+=0.2){o+=ln(X(t),y1,X(t),y1+4,'#7b8da3',1)+txt(X(t),y1+17,fmt(t,1),9,'#8ea1b6','middle',600);}
+ for(var v=0;v<=3;v+=0.5){o+=ln(x0-4,Y(v),x0,Y(v),'#7b8da3',1)+txt(x0-7,Y(v)+3.5,fmt(v,1),9,'#8ea1b6','end',600);}
+ // shade T>0 region
+ o+='<rect x="'+X(1)+'" y="'+y0+'" width="'+(X(1.5)-X(1))+'" height="'+(y1-y0)+'" fill="rgba(124,58,237,.05)"/>';
+ // curves
+ var db='',da='';
+ for(var k=0;k<=160;k++){var x=1.6*k/160,fb=x<=1?3*x:3,fa=x<=1?x:4*x-3;db+=(k===0?'M':' L')+X(x).toFixed(1)+' '+Y(fb).toFixed(1);da+=(k===0?'M':' L')+X(x).toFixed(1)+' '+Y(fa).toFixed(1);}
+ o+='<path d="'+db+'" fill="none" stroke="#d9822b" stroke-width="2.6"/><path d="'+da+'" fill="none" stroke="#2f8fcb" stroke-width="2.6"/>';
+ // markers
+ o+='<circle cx="'+X(1)+'" cy="'+Y(3)+'" r="4" fill="#fff" stroke="#d9822b" stroke-width="2"/><circle cx="'+X(1)+'" cy="'+Y(1)+'" r="4" fill="#fff" stroke="#2f8fcb" stroke-width="2"/><circle cx="'+X(1.5)+'" cy="'+Y(3)+'" r="4" fill="#fff" stroke="#1f7a4a" stroke-width="2"/>';
+ o+=txt(X(1)-7,Y(3)-7,'f₂=3','#b4782a','end',9.5,700,true)+txt(X(1)+6,Y(1)-7,'f₁=1','#236fa8','start',9.5,700,true);
+ o+=txt(X(1),y1+29,'ω₁²=1','#5b7692','middle',9.5,700,true)+txt(X(1.5),y1+29,'ω₂²=1.5','#5b7692','middle',9.5,700,true);
+ o+=txt(X(0.55),Y(2.2),'线(1) b','#b4782a','middle',10,700,true)+txt(X(0.45),Y(0.8),'线(2) a','#236fa8','middle',10,700,true);
+ o+=txt(X(1.2),Y(2.0),'T>0，b 摩擦保持 f₂','#6d28d9','middle',9,700,true);
+ // current
+ var p=calc(st.w);o+=ln(X(p.w2),y0,X(p.w2),y1,'#c4472f',1.1,'3 3')+'<circle cx="'+X(p.w2)+'" cy="'+Y(p.fa)+'" r="4.6" fill="#fff" stroke="#2f8fcb" stroke-width="2.4"/><circle cx="'+X(p.w2)+'" cy="'+Y(p.fb)+'" r="4.6" fill="#fff" stroke="#d9822b" stroke-width="2.4"/>';
+ svg.innerHTML=o;
+}
+function updatePanels(){
+ var p=calc(st.w);document.getElementById('wOut').textContent=fmt(st.w,3);document.getElementById('kw2').textContent=fmt(p.w2,3);document.getElementById('kfa').textContent=fmt(p.fa,2)+' N';document.getElementById('kfb').textContent=fmt(p.fb,2)+' N';document.getElementById('kT').textContent=fmt(p.T,2)+' N';
+ var chip=document.getElementById('phaseChip');chip.textContent=p.phase;chip.className='state-chip '+(p.T>0.01?'warn':'');
+ document.querySelectorAll('.pbtn').forEach(function(b){var v=Number(b.getAttribute('data-w'));b.classList.toggle('on',Math.abs(v-st.w)<0.015);});
+}
+function sync(){drawScene();drawChart();updatePanels();}
+var wEl=document.getElementById('wRange');
+wEl.addEventListener('input',function(){st.w=Number(wEl.value);st.playing=false;document.getElementById('play').textContent='播放';sync();});
+document.querySelectorAll('.pbtn').forEach(function(b){b.addEventListener('click',function(){st.w=Number(b.getAttribute('data-w'));wEl.value=st.w;st.playing=false;document.getElementById('play').textContent='播放';sync();});});
+document.getElementById('play').addEventListener('click',function(){if(st.playing){st.playing=false;document.getElementById('play').textContent='继续';return;}if(st.w>=OM2-1e-4)st.w=0;st.playing=true;st.lastTs=0;document.getElementById('play').textContent='暂停';requestAnimationFrame(frame);});
+document.getElementById('reset').addEventListener('click',function(){st.playing=false;st.w=0;wEl.value=0;st.angle=0;document.getElementById('play').textContent='播放';sync();});
+function frame(ts){if(!st.playing)return;if(!st.lastTs)st.lastTs=ts;var dt=Math.min(.05,(ts-st.lastTs)/1000);st.lastTs=ts;st.w+=dt*0.55;if(st.w>=OM2){st.w=OM2;st.playing=false;document.getElementById('play').textContent='重播';}st.angle+=dt*st.w*2.5;wEl.value=st.w;sync();if(st.playing)requestAnimationFrame(frame);}
+sync();
+})();
+</script>
+</body>
+</html>
