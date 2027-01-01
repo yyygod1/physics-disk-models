@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>水平圆盘模型 · 题4 / 题5</title>
+<style>
+:root{--ink:#173b63;--muted:#5b7692;--line:rgba(11,79,161,.14);--blue:#0b4fa1;--green:#1f7a4a;font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:#edf3fa;color:var(--ink)}
+.wrap{max-width:1280px;margin:0 auto;padding:18px}
+.app{background:#fff;border:1px solid rgba(11,79,161,.13);border-radius:22px;overflow:hidden;box-shadow:0 20px 55px rgba(13,47,92,.11)}
+.hero{position:relative;padding:32px 34px 30px;background:linear-gradient(130deg,#062f70 0%,#0b4fa1 52%,#0b6a8f 100%);color:#fff;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-80px;top:-130px;width:380px;height:380px;border-radius:50%;background:rgba(255,255,255,.07)}
+.eyebrow{font-size:12px;letter-spacing:.22em;color:rgba(255,255,255,.78);font-weight:700}
+.hero h1{margin:8px 0;font-size:32px;letter-spacing:.08em}
+.hero p{margin:0;max-width:800px;font-size:14px;line-height:1.8;color:rgba(255,255,255,.9)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.chip{border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);border-radius:999px;padding:6px 12px;font-size:12px;font-weight:700;color:#fff}
+.main{padding:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff;box-shadow:0 8px 24px rgba(11,79,161,.07);display:flex;flex-direction:column;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 14px 30px rgba(11,79,161,.13)}
+.card .pic{height:260px;background:#f4f9ff;overflow:hidden;border-bottom:1px solid #e7eff8}
+.card .pic img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.card .body{padding:16px 18px 18px;flex:1;display:flex;flex-direction:column}
+.tag{display:inline-flex;align-items:center;font-size:11px;font-weight:800;letter-spacing:.1em;color:#fff;background:#2f8fcb;border-radius:6px;padding:3px 8px;width:max-content}
+.card:nth-child(2) .tag{background:#7c3aed}
+.card h2{margin:9px 0 6px;font-size:20px;color:#123f7a}
+.card p{margin:0;font-size:12.5px;line-height:1.7;color:#4b6882;flex:1}
+.ansline{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.badge{font-size:11px;font-weight:800;border-radius:999px;padding:5px 10px;background:#eefaf3;color:#17633e;border:1px solid #b9e3c9}
+.badge.warn{background:#fff4ef;color:#b2462e;border-color:#e6b7a8}
+.go{display:inline-flex;align-items:center;justify-content:center;margin-top:14px;height:38px;border-radius:9px;background:#0b4fa1;color:#fff;font-size:13px;font-weight:700;letter-spacing:.08em;text-decoration:none}
+.go:hover{background:#083f82}
+.foot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:18px;font-size:11.5px;color:#7b8fa5;border-top:1px solid #e8f0f8;padding-top:14px}
+.foot b{color:#123f7a}
+@media(max-width:820px){.grid{grid-template-columns:1fr}.hero{padding:24px 20px}.hero h1{font-size:26px}.card .pic{height:220px}}
+</style>
+</head>
+<body>
+<div class="wrap"><div class="app">
+ <header class="hero">
+  <div class="eyebrow">ROTATING DISK · TWO MODELS</div>
+  <h1>水平圆盘 · 两个模型</h1>
+  <p>题4：双木块用轻绳连接，研究摩擦力与绳张力随角速度的变化。题5：A 叠在 B 上，B、C 用弹簧连接，研究三个摩擦力的方向变化与谁先滑动。</p>
+  <div class="chips">
+   <span class="chip">题4 答案 C（错误判断）</span>
+   <span class="chip">题5 答案 B</span>
+   <span class="chip">两个模型均可交互</span>
+  </div>
+ </header>
+ <main class="main">
+  <div class="grid">
+   <a class="card" href="model4.html">
+    <div class="pic"><img src="model4_preview.png" alt="题4 双木块与轻绳模型预览"></div>
+    <div class="body">
+     <span class="tag">题 4</span>
+     <h2>双木块 + 轻绳</h2>
+     <p>两个相同木块 a、b，半径分别为 l、3l，用轻绳连接。b 先达到最大摩擦，之后绳出现张力；ω₂ 时两物体同时达到最大摩擦。</p>
+     <div class="ansline"><span class="badge warn">错误选项 C</span><span class="badge">ω₂ = √(3/2) ω₁</span><span class="badge">T = f₂/2</span></div>
+     <div class="go">进入题4模型 →</div>
+    </div>
+   </a>
+   <a class="card" href="model5.html">
+    <div class="pic"><img src="model5_preview.png" alt="题5 三物块与弹簧模型预览"></div>
+    <div class="body">
+     <span class="tag">题 5</span>
+     <h2>三物块 + 弹簧</h2>
+     <p>A 叠在 B 上（半径 r），C 在 1.5r，B、C 用弹簧相连。B 对转台压力为 2mg；C 先达到最大摩擦，B 地摩擦会先向外、再变为向内。</p>
+     <div class="ansline"><span class="badge">答案 B</span><span class="badge">ω<sub>B</sub>²=3μg/(4r)</span><span class="badge">C 先滑动</span></div>
+     <div class="go">进入题5模型 →</div>
+    </div>
+   </a>
+  </div>
+  <div class="foot">
+   <span><b>使用：</b>点击卡片进入模型；每个模型都有时间/角速度控制、v–t 或 f–ω² 图象、实时数据与四步推导。</span>
+   <span>题4：错误判断 C · 题5：正确选项 B</span>
+  </div>
+ </main>
+</div></div>
+</body>
+</html>
