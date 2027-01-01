@@ -89,6 +89,15 @@ input[type=range].slider{-webkit-appearance:none;appearance:none;width:100%;heig
   <div class="step"><div class="no">第 3 步</div><h4>谁先到最大摩擦</h4><p>C 最大：</p><span class="eq">F<sub>弹</sub>+μmg=1.5mω²r ⇒ ω²=5μg/(3r)</span><p>A 需 5μmg/3&lt;2μmg；B 地摩擦 11μmg/6&lt;2μmg；C 先滑动。</p></div>
   <div class="step final"><div class="no">第 4 步</div><h4>选项</h4><p>A 错（C 先滑）；B 对；C 错（f<sub>A</sub>=3μmg/4）；D 错（多了 m）。</p><span class="eq">故正确答案为 B</span></div>
  </div></div></section>
+ <section class="section"><div class="sec-head"><h2>质心法另解（多解）</h2><div class="sub">A+B+C 看作系统，先求质心半径，再列质心运动方程</div></div>
+  <div class="panel">
+   <div class="qa"><div class="h">① 系统质心在圆心右侧 r/6</div><div>A、B 质量 2m 在 +r，C 质量 m 在 −1.5r：</div><span class="eq" style="display:block;margin-top:4px;font-family:'Cambria Math','Times New Roman',serif;font-size:13px;color:#123f7a">x<sub>cm</sub> = [2m·r + m(−1.5r)]/(3m) = r/6</span></div>
+   <div class="qa"><div class="h">② B 地摩擦为零时的质心法</div><div>系统外力只有 C 与转台间的摩擦力（A-B 摩擦、弹簧力为内力）。质心在圆心右侧，需要向左的向心力：</div><span class="eq" style="display:block;margin-top:4px;font-family:'Cambria Math','Times New Roman',serif;font-size:13px;color:#123f7a">F<sub>合</sub> = 3mω²·(r/6) = mω²r/2</span><p style="margin:4px 0 0">所以 C 的摩擦力必须向左，即 <b>沿半径背离圆心</b>；代入 ω<sub>B</sub>²=3μg/(4r) 得大小为 3μmg/8。B 正确。</p></div>
+   <div class="qa"><div class="h">③ 最大角速度的质心法校验</div><div>C 先达到最大摩擦 μmg（方向向右，向内）。质心仍需向左的 mω²r/2，因此 B 地摩擦必须向左：</div><span class="eq" style="display:block;margin-top:4px;font-family:'Cambria Math','Times New Roman',serif;font-size:13px;color:#123f7a">f<sub>B</sub> = μmg + mω²r/2</span><p style="margin:4px 0 0">在 ω²=5μg/(3r) 时 f<sub>B</sub>=11μmg/6&lt;2μmg，A 所需摩擦 5μmg/3&lt;2μmg；所以确实是 C 先滑动。</p></div>
+   <div class="qa"><div class="h">④ 质心法不能替代内部隔离</div><div>质心法给出的是系统合外力和 B 地摩擦；弹簧力、A 的摩擦仍要隔离 A 或 A+B 求。B 条件时 f<sub>A</sub>=mω<sub>B</sub>²r=3μmg/4，C 项 3μmg/2 错；D 项表达式多乘了 m。</div></div>
+   <div class="mini-note"><b>多解结论：</b>质心法直接判定 B 项（C 摩擦背离圆心），并校验 C 先达到最大；答案 B。A 错（C 先滑动）、C 错（f<sub>A</sub>=3μmg/4）、D 错（多了 m）。</div>
+  </div>
+ </section>
  <div class="footer"><span><b>关键：</b>弹簧力恒定；B 地摩擦可正可负；C 的摩擦力方向在 ω²=2 时反转。</span><span>答案 B · ω<sub>max</sub>²=5μg/(3r)</span></div>
 </main></div></div>
 
